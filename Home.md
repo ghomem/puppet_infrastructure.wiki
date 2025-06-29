@@ -25,6 +25,7 @@ Use of the module classes:
 * [[OpenVPN Server]]
 * [[Docker container behind NGINX Frontend]]
 * [[Synchronization of local and remote directories]]
+* [[Rsyslog Centralized Logging]]
 
 Routine operations:
 
