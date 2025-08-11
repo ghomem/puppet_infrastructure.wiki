@@ -33,13 +33,6 @@ package dovecot-core not installed
 
 ```
 
-* You can use MCO from the puppet master by executing the following command: 
-
-```
-MYCMD='/opt/puppet-infrastructure/bin/apt-update-surface.sh'
-sudo mco shell run "$MYCMD" -I "<node_name>"
-```
-
 # Relevant security updates #
 
 The script that implements this feature searches updates on every package of a system and determines what updates are related to CVEs with High priority.
@@ -59,16 +52,7 @@ cat /var/lib/apt-check-updates/list
 
 ```
 
-To update the packages:
-
-* Use MCO from the puppet master by executing the following command: 
-
-```
-MYCMD='/opt/puppet-infrastructure/bin/apt-update-relevant.sh'
-sudo mco shell run "$MYCMD" -I "<node_name>"
-```
-
-* or ssh into each machine and execute: 
+To update the packages, ssh into each machine and execute: 
 
 ```
 sudo /opt/puppet-infrastructure/bin/apt-update-relevant.sh
