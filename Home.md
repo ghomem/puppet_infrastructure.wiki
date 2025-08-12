@@ -20,6 +20,7 @@ Use of the module classes:
 * [[NGINX Static Server]]
 * [[NGINX Frontend]]
 * [[NGINX Frontend and Static Server with same SSL]]
+* [[SSL for NGINX]]
 * [[MySQL Server configuration]]
 * [[Let's Encrypt certificates]]
 * [[OpenVPN Server]]
