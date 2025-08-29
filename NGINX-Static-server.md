@@ -22,62 +22,6 @@ If the machine to be configured is a REHL, they don't have the /var/www/ or /var
 
 ```
 
-## SSL — Quick Start ##
-
-If you want HTTPS, set `ssl => true` and give `static_sslprefix` a value (usually the same as the domain). If `ssl` is true and `static_sslprefix` is empty, the catalog fails on purpose.
-
-`static_sslprefix` is the name used to locate your cert and key on the Puppet master (when manage_ssl => true) and also the name used for the bundled files on the node.
-
-  * Typical case: `static_sslprefix => 'files.example.com'` (same as the domain).
-
-  * Reusing a wildcard/multi-domain cert: set `static_sslprefix` to the certificate’s base (e.g., `'example.com'`) even if the `domain` is `specialfiles.example.com`.
-
-### Who puts the certs on the node
-
-  * `manage_ssl => true`: the module deploys and bundles the certificate for you.
-
-  * `manage_ssl => false`: you must ensure the cert/key already exist at the expected paths; the server config will point to them.
-
-### Let’s Encrypt vs. “regular” (self-managed) certs
-
-If you are using Let’s Encrypt artifacts, set `letsencrypt_certificate => true` so the module uses the `.pem` file naming. Otherwise leave it `false` (default) for the usual `.crt/.key` naming.
-
-### Where files come from (when `manage_ssl => true`)
-
-On the Puppet master (module expects these in `puppet:///extra_files/ssl/`):
-
-  * Regular certs:
-
-    * key: `${static_sslprefix}.key`
-    * cert: `${static_sslprefix}.crt`
-    * chain: `${static_sslprefix}.intermediate.crt`
-
-  * Let’s Encrypt:
-
-    * key: `${static_sslprefix}-key.pem`
-    * cert: `${static_sslprefix}.pem`
-    * chain: `${static_sslprefix}-chain.pem`
-
-### Where files end up on the node
-
-  * Regular certs:
-
-    * key: `/etc/ssl/private/${static_sslprefix}.key` (RedHat: `/etc/pki/tls/private/...`)
-    * bundle: `/etc/ssl/certs/${static_sslprefix}.nginx.bundle.crt`
-
-  * Let’s Encrypt:
-
-    * key: `/etc/ssl/private/${static_sslprefix}-key.pem` (RedHat: `/etc/pki/tls/private/...`)
-    * bundle: `/etc/ssl/certs/${static_sslprefix}.nginx.bundle.pem`
-
-### Redirection reminders
-
-  * `redirect_to_https` can only be true when `ssl` is true.
-  * Setting `redirect_default => true` makes IP requests redirect to the chosen server; if `ssl` is true, that implies HTTP→HTTPS redirection even if `redirect_to_https` is false.
-
-You’ll see these options used in the HTTPS examples below. No other changes are required.
-
-
 ## Single HTTP Server ##
 This is the simplest use case:
 
