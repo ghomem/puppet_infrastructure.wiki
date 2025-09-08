@@ -1,14 +1,19 @@
 #  NGINX Static Server  #
 
-We have a class called `nginx_static` and a defined type called `nginx_static_domain`.  
-They're almost identical, the most important difference is that the class `nginx_static` removes the nginx default configuration, so you'll probably always want to use one class. That means, if you have one server, you'll probably want to use the class. If you want ten servers, you'll probably want use the class one time and the defined type nine times.  
+In order to configure NGINX to serve static files/pages we offer both a class called `nginx_static` and a defined type called `nginx_static_domain`.  
+
+They're almost identical. The most important difference is that the class `nginx_static` removes the nginx default configuration whereas the defined type simply adds a new virtual server for static content. Since we are doing configuration management, it makes sense in most cases to declare the class, so that the default configuration is deleted, and then add as many defined type instances as necessary. 
+
+That means: if you have one server, you'll probably want to use the class; if you want ten servers, you'll probably want use the class one time and the defined type nine times. 
+ 
 The other differences are only on default values, the reason for this decision was to keep a similar usability to `nginx_frontend` and `nginx_frontend_domain`.  
 
-The static servers can be used in conjunction with the frontends.  
+The static servers can be used in conjunction with the frontends. 
+
 If you do intend to do that, you can use the `nginx_static` class combined with the `nginx_static_domain` and `nginx_frontend_domain` defined types, but not with the `nginx_frontend` class because both classes are responsible for the deletion of the default configuration file that is created by the nginx package, which can only happen once.
 
 ## NOTE: 
-If the machine to be configured is a REHL, they don't have the /var/www/ or /var/www/html directories by default like Ubuntu machines do. In which case, it will be necessary to add the following lines in the node declaration of the machine in question:
+If the machine to be configured is a RHEL, they don't have the /var/www/ or /var/www/html directories by default like Ubuntu machines do. In which case, it will be necessary to add the following lines in the node declaration of the machine in question:
 
 ```puppet
 
@@ -33,7 +38,6 @@ class { 'puppet_infrastructure::nginx_static':
 ```
 This creates an HTTP server and a default server that returns 404 when the website is accessed by the IP.  
 
-
 Alternatively, you can use the defined type to achieve the same result:
 
 ```puppet
@@ -52,6 +56,7 @@ redirect_default      => true,
 ```
 
 to the class or defined type declaration. This way, no matter how many servers you add, access by IP will always redirect to the server with `redirect_default=> true,`.  
+
 If we do `redirect_default => false,`, requests by IP go to server created by the first (alphabetically) configuration inside the directory `/etc/nginx/sites-enabled`.  
 
 Besides the above mentioned deletion of the default nginx configuration, one of the use cases the `puppet_infrastructure::nginx_static` class was designed to support is single server per machine. Therefore, this class creates the default server by default. On the other hand, the `puppet_infrastructure::nginx_static_domain` defined type was designed to support multiple server declarations. Therefore the user has to force the default server to be created (and that can only happen in one of the multiple declarations). See examples of these use cases at the last sections of this document.
@@ -62,7 +67,8 @@ You have a couple of node declaration examples for a single static HTTP server i
 * Using the defined type: [example 2](https://github.com/ghomem/puppet_infrastructure/blob/main/node-examples/nginx-static/nginx-static02.pp)
 
 ## Single HTTPS Server without HTTP Redirection ##
-This is the simplest use case, note that since ssl is true, you have to provide a value to static_sslprefix in the class/defined type, usually the same as the domain (see the **SSL — Quick Start** section above for details):
+
+This is the simplest use case, note that since ssl is true, you have to provide a value to static_sslprefix in the class/defined type, usually the same as the domain (see [[SSL for NGINX]] for details):
 
 ```puppet
 class { 'puppet_infrastructure::nginx_static':
