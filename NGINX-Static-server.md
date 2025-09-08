@@ -68,7 +68,7 @@ You have a couple of node declaration examples for a single static HTTP server i
 
 ## Single HTTPS Server without HTTP Redirection ##
 
-This is the simplest use case, note that since ssl is true, you have to provide a value to static_sslprefix in the class/defined type, usually the same as the domain (see [[SSL for NGINX]] for details):
+This is the simplest use case, note that since ssl is true, you have to provide a value to static_sslprefix in the class/defined type, usually the same as the domain (see [[SSL for NGINX]] and [[Let's Encrypt certificates]] for details):
 
 ```puppet
 class { 'puppet_infrastructure::nginx_static':
