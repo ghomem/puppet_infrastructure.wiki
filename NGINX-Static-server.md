@@ -6,9 +6,7 @@ They're almost identical. The most important difference is that the class `nginx
 
 That means: if you have one server, you'll probably want to use the class; if you want ten servers, you'll probably want use the class one time and the defined type nine times. 
  
-The other differences are only on default values, the reason for this decision was to keep a similar usability to `nginx_frontend` and `nginx_frontend_domain`.  
-
-The static servers can be used in conjunction with the frontends. 
+(Static servers)[NGINX Static Server] can be used in conjunction with the frontends. 
 
 If you do intend to do that, you can use the `nginx_static` class combined with the `nginx_static_domain` and `nginx_frontend_domain` defined types, but not with the `nginx_frontend` class because both classes are responsible for the deletion of the default configuration file that is created by the nginx package, which can only happen once.
 
