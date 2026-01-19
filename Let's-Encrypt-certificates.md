@@ -1,6 +1,6 @@
 # Introduction
 
-This article documents an example where Let's Encrypt certificates are automatically managed via Puppet. This requires automatic management of DNS records for proof of domain ownership. Currently two providers are supported: Digital Ocean and Hetzner.
+This article documents an example where Let's Encrypt certificates are automatically managed via Puppet. This requires automatic management of DNS records for proof of domain ownership. Currently two providers are supported: Digital Ocean and Hetzner (both the old Hetzner DNS Service and the new Hetzner Cloud DNS service).
 
 # Module installation
 
@@ -34,7 +34,7 @@ node 'puppet' {
     dns_api_token       => $dns_api_token,
     domains             => ['solidangle.eu'],
     renew_cron_monthday => [5,10,15,20,25],
-    provider            => "your_provider", # We currently support only digitalocean and hetzner
+    provider            => "your_provider", # We currently only "digitalocean", "hetzner" and "hetzner-cloud"
   }
 
   # this class will contain all the SSL certificate declarations
