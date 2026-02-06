@@ -45,6 +45,7 @@ apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to 
 /opt/puppetlabs/bin/puppet module install puppet-network --version 0.10.1
 /opt/puppetlabs/bin/puppet module install puppetlabs-mysql --version 10.5.0
 /opt/puppetlabs/bin/puppet module install puppet-letsencrypt --version 9.2.0
+/opt/puppetlabs/bin/puppet module install puppetlabs-vcsrepo --version 3.2.1
 
 # install modules, check current master for modules and versions. The versions provided here are the latest supported by Puppet 5
 /opt/puppetlabs/bin/puppet module install puppetlabs-ntp --version 8.5.0
