@@ -66,7 +66,7 @@ openssl x509 -req -in star.${DOMAIN}.csr -CA CARoot.pem -CAkey CARoot.key -CAcre
 
 ## Copying the files needed by puppet to the "extra_files/ssl" directory
 
-To get our puppet master with the relevant files we generated above, we would need to copy the following:
+To provide our puppet master with the relevant files generated above, copy the following:
 ```bash
 user@puppet:~/self_signed_ssl_cert$ sudo cp star.${DOMAIN}.key /etc/puppetlabs/puppet/extra_files/ssl
 user@puppet:~/self_signed_ssl_cert$ sudo cp star.${DOMAIN}.crt /etc/puppetlabs/puppet/extra_files/ssl
@@ -105,7 +105,7 @@ node 'puppet' {
   # uncomment only after SSL cert and key are deployed
   #include puppet_infrastructure::hashman_web
 
-  # uncoment only when credentials are set on common.yaml
+  # uncomment only when credentials are set on common.yaml
   # email sending via external relay
   # include puppet_infrastructure::postfix_smtp_node
   [...]

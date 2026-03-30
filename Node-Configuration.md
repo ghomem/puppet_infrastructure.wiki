@@ -80,7 +80,7 @@ node 'ubuntudesktop01' {
 ```
 
 ### User Management
-User management is done with the **/opt/puppet_infrastructure/bin/pp_auth.sh** command on the puppet-master.
+User management is done with the **/opt/puppet-infrastructure/bin/pp_auth.sh** command on the puppet-master.
 
 ## Remove node from puppet
 

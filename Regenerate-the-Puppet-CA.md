@@ -1,6 +1,6 @@
 **Note**
 
-The content of this page is copied from [here](https://github.com/puppetlabs-toy-chest/puppetlabs-certregen) with edits and removals of some parts not applicable to our infrastructure. This copy was performed just to the information is not lost and simplify the use.
+The content of this page is copied from [here](https://github.com/puppetlabs-toy-chest/puppetlabs-certregen) with edits and removals of some parts not applicable to our infrastructure. This copy was made so the information is not lost and its use is simplified.
 
 # Overview
 

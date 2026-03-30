@@ -122,7 +122,7 @@ Found the following matching certs:
 
 Certificates are renewed **30 days** prior to the expiration date of the certificate as commented [here](https://community.letsencrypt.org/t/renew-letsencrypt-certificate/34677/2).
 
-If a certificate is **renewed** execute the same script in the section [above](#cert-script) to move it to the Puppet `extra_files` directory.
+If a certificate is **renewed**, execute the same script described in the [SSL Certificate creation](#ssl-certificate-creation) section above to move it to the Puppet `extra_files` directory.
 
 # Certificate deletion
 

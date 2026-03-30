@@ -152,7 +152,7 @@ node 'ubuntu-node' {
   }
 
   # the reverse proxy for the first container
-  puppet_infrastructure::nginx_frontend_domain { 'myservice.${domain}':
+  puppet_infrastructure::nginx_frontend_domain { "myservice.${domain}":
     domain                                => 'myservice.${domain}',
     frontend_sslprefix                    => 'star.${domain}',
     backend_hosts_and_ports               => ['localhost:3000', ],
@@ -162,7 +162,7 @@ node 'ubuntu-node' {
   }
 
   # the reverse proxy for the second container
-  puppet_infrastructure::nginx_frontend_domain { 'myservice2.${domain}':
+  puppet_infrastructure::nginx_frontend_domain { "myservice2.${domain}":
     domain                                => 'myservice2.${domain}',
     frontend_sslprefix                    => 'star.${domain}',
     backend_hosts_and_ports               => ['localhost:4000', ],
@@ -172,7 +172,7 @@ node 'ubuntu-node' {
   }
 
   # the reverse proxy for the third container
-  puppet_infrastructure::nginx_frontend_domain { 'myservice3.${domain}':
+  puppet_infrastructure::nginx_frontend_domain { "myservice3.${domain}":
     domain                                => 'myservice3.${domain}',
     frontend_sslprefix                    => 'star.${domain}',
     backend_hosts_and_ports               => ['localhost:8080', ],

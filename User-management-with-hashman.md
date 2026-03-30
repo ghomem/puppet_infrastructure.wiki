@@ -75,8 +75,8 @@ This command will output a long copy/pastable base64 encoded string with the use
 To import the user to the target environment the following command needs to be run:
 
 ```bash
-sudo /opt/puppet-infrastructure/hashman/common/pp_auth.py import USER LONGSTRINGOFB64USERDATA
+sudo /opt/puppet-infrastructure/bin/pp_auth.sh import USER LONGSTRINGOFB64USERDATA
 ```
 For the user to become active it is necessary to unlock it:
 ```bash
-sudo /opt/puppet-infrastructure/hashman/common/pp_auth.py unlock USER 'unlocking after import'
+sudo /opt/puppet-infrastructure/bin/pp_auth.sh unlock USER 'unlocking after import'

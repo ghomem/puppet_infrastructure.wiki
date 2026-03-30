@@ -168,7 +168,7 @@ node 'backups01' {
   $bindir = lookup('filesystem::bindir')
 
   # defaults for the classes below
-  # can be overrriden
+  # can be overridden
   $mydir      = '/home/backups/in'
   $myuser     = 'backups'
   $snapdir    = '/home/backups/snapshots'

@@ -1,6 +1,6 @@
 # OpenVPN Server
 
-An open VPN server can be easily deployed the puppet_infrastructure in an easy and reproducible way. This is particularly interesting to build multiple VPNs, for redundancy, that allow authentication with the users that are already managed with puppet.
+An OpenVPN server can be deployed with puppet_infrastructure in a reproducible way. This is particularly useful for building multiple VPNs for redundancy, with authentication using the users already managed with Puppet.
 
 ## Creating the necessary SSL material
 
