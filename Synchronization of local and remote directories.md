@@ -1,4 +1,4 @@
-# Introduction #
+# Introduction
 
 This module contains the following backup related defined types:
 
@@ -11,15 +11,15 @@ This module contains the following backup related defined types:
 These defined types are usually instantiated at a backups server that will fetch data from remote machines and preserve N local daily copies.
 
 
-# Resource Descriptions #
+# Resource Descriptions
 
-## puppet_infrastructure::sync ##
+## puppet_infrastructure::sync
 
 This defined type is used for syncing between a remote and local directory. The details of the directories, users, and time of syncing can be specified. Files deleted on remote directories are deleted during the synchronization - making sure that access to deleted data is possible is the job of the backup and backup_rsnapshot defined types.
 
 **Note**: The ssh connection to the remote host is automatically accepted even if the remote fingerprint changes. Make sure you are connecting to the right host and receiving the right data.
 
-### Parameters ###
+### Parameters
   * `localdir`: The local directory that needs to be synchronized with the remote directory.
   * `remotedir`: The directory on the remote server to synchronize with the local directory.
   * `localuser`: The user on the local machine.
@@ -30,11 +30,11 @@ This defined type is used for syncing between a remote and local directory. The 
   * `suffix`: A suffix to avoid name collision if needed.
   * `bwlimit_mbitps`: Bandwidth limit in megabits per second.
 
-## puppet_infrastructure::backup ##
+## puppet_infrastructure::backup
 
 This defined type is used for creating daily backups of a local directory. The backups are stored as compressed tarballs.
 
-### Parameters ###
+### Parameters
   * `basedir`: The directory that needs to be backed up.
   * `prefix`: A prefix to differentiate between different backups.
   * `backdir`: The directory where the backups will be stored.
@@ -44,11 +44,11 @@ This defined type is used for creating daily backups of a local directory. The b
   * `hour, minute, and monthday`: The time at which the backup should be performed.
   * `compression`: A Boolean flag indicating whether compression should be used.
 
-## puppet_infrastructure::backup_rsnapshot ##
+## puppet_infrastructure::backup_rsnapshot
 
 This class is used for creating daily backups of a local directory. The backups are stored as snapshots created with rsnapshot.
 
-### Parameters ###
+### Parameters
   * `basedir`: The directory that needs to be backed up.
   * `prefix`: A prefix to differentiate between different backups.
   * `backdir`: The directory where the backups will be stored.
@@ -57,7 +57,7 @@ This class is used for creating daily backups of a local directory. The backups 
   * `user`: The user who will be running the backup. Defaults to 'root'.
   * `hour and minute`: The time at which the backup should be performed.
 
-# Configuring backups user #
+# Configuring backups user
 
 For consistency and organization, it's a common practice to perform backups across your infrastructure using a dedicated backup user. Our puppet_infrastructure::sync class requires an SSH key exchange to function, hence, at the puppet master, we'll create a backups user, generate its SSH key, and declare the user within Puppet's environment configuration. In this way the backups user is provisioned across every node associated with the Puppet master.
 
@@ -65,7 +65,7 @@ Here is the step-by-step process to be executed at the Puppet master:
 
 1. Generate the ssh key pair for the backups user
 
-```
+```bash
 ssh-keygen -f /tmp/backups_key -N ""
 ```
 
@@ -152,7 +152,7 @@ REMOTE_MACHINE02_NODENAME::ssh::othergroups: 'backups'
 
 Upon completing these steps, your dedicated backups user is fully configured and prepared to perform secure data transfers across your diverse nodes.
 
-# Example #
+# Example
 
 ```puppet
 node 'backups01' {
@@ -183,7 +183,7 @@ node 'backups01' {
   }
 
   # fetches data from a remote directory
-  puppet_infrastructure::sync { "${mynode01}_folders":
+  puppet_infrastructure::sync { "${mynode1}_folders":
     localdir       => $mydir,
     localuser      => $myuser,
     remotedir      => '/directory/to/backup',
@@ -195,19 +195,19 @@ node 'backups01' {
   }
 
   # performs backups of a local directory keeping 7 days of tarball copies
-  puppet_infrastructure::backup { "${mynode01}_backups" :
-    basedir  => "${mydir}/${mynode01}",
+  puppet_infrastructure::backup { "${mynode1}_backups" :
+    basedir  => "${mydir}/${mynode1}",
     prefix   => '',
-    backdir  => "${tarballdir}/${mynode01}",
+    backdir  => "${tarballdir}/${mynode1}",
     ndays    => 7,
     bindir   => $bindir,
   }
 
   # performs backups of a local directory, keeping 30 days of rsnapshots copies
   puppet_infrastructure::backup_rsnapshot { "${mynode1}":
-    basedir => "${mydir}/${mynode01}",
+    basedir => "${mydir}/${mynode1}",
     prefix  => '',
-    backdir => "${snapdir}/${mynode01}",
+    backdir => "${snapdir}/${mynode1}",
     user    => $myuser,
     hour    => '03',
     minute  => '0',
@@ -217,11 +217,11 @@ node 'backups01' {
 }
 ```
 
-# Manual SSH key exchange #
+# Manual SSH key exchange
 
 In certain scenarios, your infrastructure may include machines not managed by Puppet or ones with a more complex architecture, making the deployment of the backups user infeasible. In these instances, the sync process might have to be done with a user other than backups. You will need to manually establish a secure connection using SSH, implement the key exchange and ensure that the backups server machine is granted firewall access.
 
-## Step-by-Step Procedure ##
+## Step-by-Step Procedure
 
 1. Copy Public Key to Target Machine
 Copy the public key of the backups user to the target machine(s) that aren't managed by Puppet. You can get it via

@@ -60,12 +60,12 @@ apt-get -qq install iptables-persistent    # If a GUI prompt shows up asking to 
 ```
 
 If you are running on an instance with less than 3GB of RAM review the memory configuration parameters at /etc/default/puppetserver
-```
+```bash
 JAVA_ARGS="-Xms512m -Xmx512m -Djruby.logger.class=com.puppetlabs.jruby_utils.jruby.Slf4jLogger"
 ```
 
 Enable and run the agent with:
-```
+```bash
 /opt/puppetlabs/bin/puppet resource service puppetserver ensure=running provider=systemd
 /opt/puppetlabs/bin/puppet resource service puppetserver enable=true provider=systemd
 /opt/puppetlabs/bin/puppet agent -t
@@ -141,7 +141,7 @@ node 'puppet' {
   # uncomment only after SSL cert and key are deployed
   #include puppet_infrastructure::hashman_web
 
-  # uncoment only when credentials are set on common.yaml
+  # uncomment only when credentials are set on common.yaml
   # email sending via external relay
   # include puppet_infrastructure::postfix_smtp_node
 
@@ -272,7 +272,7 @@ openvpn::server_directory: '/etc/openvpn/server'
 ```
 
 Apply changes:
-```
+```bash
 sudo puppet agent -t
 ```
 
@@ -354,15 +354,15 @@ class passwd_common (
 
 ### Step 4.3: Run puppet and connect by SSH into the master with your user
 
-Apply puppet:  
-```
+Apply puppet:
+```bash
 sudo puppet agent -t
-```  
-
-Ssh into the master with your new user:  
 ```
+
+Ssh into the master with your new user:
+```bash
 ssh user@MYHOSTNAME
-```  
+```
 
 ## Step 5: Configure Puppet file server
 
@@ -375,7 +375,7 @@ Create /etc/puppetlabs/puppet/fileserver.conf with the following contents:
 ```
 
 Then create the following directories:
-```
+```bash
 sudo mkdir /etc/puppetlabs/puppet/extra_files
 sudo mkdir /etc/puppetlabs/puppet/extra_files/ssl
 sudo chown -R puppet:puppet /etc/puppetlabs/puppet/extra_files
@@ -393,7 +393,7 @@ strict_variables = true
 
 Restart the puppet server:
 
-```
+```bash
 sudo systemctl restart puppetserver.service
 ```
 

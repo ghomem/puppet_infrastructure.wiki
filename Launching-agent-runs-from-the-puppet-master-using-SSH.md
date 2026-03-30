@@ -37,13 +37,13 @@ This makes it very easy to synchronize the node with the master, simply by execu
 
 The script above assumes that user `remcmd` can execute sudo commands without password in every remote host. That can be achieved by adding to the `passwd_devops` [local class](https://github.com/ghomem/puppet_infrastructure/wiki/Master-Configuration#step-42-add-local-classes) something like:
 
-```
+```puppet
 # particular configuration for the remcmd user
 sudo::conf { 'remcmd': priority => 10, content => "remcmd ALL=(ALL:ALL) NOPASSWD: ALL" }
 ```
 
 apart from the usual user declaration line:
 
-```
+```puppet
 'remcmd'    => { myname => $::remcmd_cname,   myhash => $::remcmd_pwd_hash,   mykey => $::remcmd_ssh_key,   myhomemode => $homemode, },
 ```

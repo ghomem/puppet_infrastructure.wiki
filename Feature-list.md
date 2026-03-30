@@ -8,6 +8,6 @@ This puppet module includes support for:
 * backup automation, including synchronization, tarballs, snapshots and comparisons
 * configuration of Postfix SMTP clients
 * configuration of jail-based SFTP servers
-* configuration of of MariaDB servers
+* configuration of MariaDB servers
 * provisioning of Docker containers
 * configuration of OpenVPN servers
