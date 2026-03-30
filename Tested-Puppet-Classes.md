@@ -3,16 +3,9 @@
 | backup.pp | NO | NO | |
 | backup_rsnapshot.pp | NO | NO | |
 | backup_rsnapshot_pre.pp | NO | NO | |
-| build_firewall_geoip_db.pp | NO | NO | |
-| build_firewall_geoip_dbip.pp | NO | NO | |
 | caching_nameserver.pp | NO | NO | |
-| cloudmin_scripts.pp | NO | NO | |
-| create_firewall_geoip_db.pp | NO | NO | |
 | dns_client.pp | YES | NO | |
 | docker_container.pp | YES | YES | |
-| drbd.pp | NO | NO | |
-| elk_client.pp | NO | NO | |
-| elk_server.pp | NO | NO | |
 | extra_packages_el.pp | YES | NO | |
 | filesystem_apt.pp | YES | NO | |
 | filesystem_base.pp | YES | NO | |
@@ -34,12 +27,10 @@
 | hashman_web.pp | YES | NO | |
 | hello_world_flask.pp | YES | NO | |
 | hello_world_flask_common.pp | YES | NO | |
-| ld_auto_patching.pp | NO | NO | |
 | letsencrypt_base.pp | YES | NO | |
 | letsencrypt_certificate.pp | YES | NO | |
 | linux_policies_common.pp | YES | NO | |
 | linux_policies_user.pp | YES | NO | |
-| logfiles.pp | NO | NO | |
 | mount_shares_desktop.pp | NO | NO | |
 | mysql_server.pp | YES | YES | |
 | network_dhcp.pp | NO | NO | |
@@ -68,6 +59,9 @@
 | puppet_boot_run.pp | NO | NO | |
 | puppet_commush.pp | YES | NO | |
 | puppet_reports_cleanup.pp | YES | NO | |
+| rsyslog_base.pp | NO | NO | |
+| rsyslog_client.pp | NO | NO | |
+| rsyslog_server.pp | NO | NO | |
 | sftp_only.pp | NO | NO | |
 | ssh_secure.pp | YES | NO | |
 | ssl_base.pp | YES | NO | |
@@ -82,8 +76,6 @@
 | sysmon_integrity_node.pp | NO | NO | |
 | sysmon_mysqldump_health.pp | NO | NO | |
 | sysmon_puppet_cert_status.pp | YES | NO | |
-| systemd_daemon_reload.pp | NO | NO | |
-| timezone_syslog.pp | NO | NO | |
 | user.pp | YES | NO | |
 | user_base.pp | YES | NO | |
 | user_desktop.pp | NO | NO | |
@@ -92,7 +84,6 @@
 | user_kde_lock_screen_common.pp | NO | NO | |
 | user_lock.pp | NO | NO | |
 | user_samba.pp | NO | NO | |
-| user_set_skel.pp | NO | NO | |
 | user_sudoer.pp | YES | NO | |
 | user_sysmon.pp | YES | NO | |
 | users_sudoers.pp | YES | NO | |
