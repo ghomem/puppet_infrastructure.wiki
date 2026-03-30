@@ -26,7 +26,7 @@ In addition, the ssl certificates and private key are installed, because the cla
 
 **Note**: the server that is created by default by the nginx package is disabled by any `nginx_frontend` configuration.
 
-You can find a complete node declaration example for a single application here: https://bitbucket.org/asolidodev/puppet_infrastructure/src/stable/node-examples/nginx-frontend/nginx-frontend01.pp
+You can find a complete node declaration example for a single application here: https://github.com/ghomem/puppet_infrastructure/blob/main/node-examples/nginx-frontend/nginx-frontend01.pp
 
 
 ## Frontend to Main Website with Secondary Domains
@@ -71,7 +71,7 @@ In addition, the ssl certificates and private key are installed. It's expected t
 Unlike `mail.example.com`, `chat.example.com` manages its own certificates and keys and they are expected to be found at `/etc/puppetlabs/puppet/extra_files/ssl/` and named `chat.example.com.XXX` where `XXX` can be `key`, `crt` and `intermediate.crt`.  
 `$manage_ssl` defaults to false in the defined type and true in the class.
 
-You can find a complete node declaration example for multiple applications, using very similar code than the one we have above here: https://bitbucket.org/asolidodev/puppet_infrastructure/src/stable/node-examples/nginx-frontend/nginx-frontend02.pp
+You can find a complete node declaration example for multiple applications, using very similar code than the one we have above here: https://github.com/ghomem/puppet_infrastructure/blob/main/node-examples/nginx-frontend/nginx-frontend02.pp
 
 ## Multiple Frontends to Multiple Domains on the same Virtual Machine
 This is a complete example, including the node declaration, like you would do on your machine:
@@ -173,4 +173,4 @@ node 'virtualmachine' {
 ```
 This example has 1 domain, `example.com` with 2 subdomains, `mail.example.com` and `chat.example.com`, and 2 other domains, `example.co.uk` and `example.net`.
 
-You can find a similar example here: https://bitbucket.org/asolidodev/puppet_infrastructure/src/stable/node-examples/nginx-frontend/nginx-frontend03.pp
+You can find a similar example here: https://github.com/ghomem/puppet_infrastructure/blob/main/node-examples/nginx-frontend/nginx-frontend03.pp

@@ -35,7 +35,7 @@ To synchronize the node with the master, run:
 ./run-puppet-agent.sh NODE
 ```
 
-The script above assumes that user `remcmd` can execute sudo commands without password in every remote host. That can be achieved by adding to the `passwd_devops` [local class](https://github.com/ghomem/puppet_infrastructure/wiki/Master-Configuration#step-42-add-local-classes) something like:
+The script above assumes that user `remcmd` can execute sudo commands without password in every remote host. That can be achieved by adding to the `passwd_devops` [local class](https://github.com/ghomem/puppet_infrastructure/wiki/Puppet-Master-Configuration#step-42-add-local-classes) something like:
 
 ```puppet
 # particular configuration for the remcmd user
