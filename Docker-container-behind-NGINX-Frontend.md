@@ -1,4 +1,4 @@
-## Installing the docker module ##
+## Installing the docker module
 
 The first step would be installing the docker module. Because of a [bug in the offical docker module](https://github.com/puppetlabs/puppetlabs-docker/issues/627) that makes containers with the `latest` tag redownload after every agent run, we forked the project and added a fix for that.
 
@@ -10,7 +10,7 @@ On the puppet master, switch to root with `sudo su -` . If you already have the 
 
 Clone our fork of the repository to a folder named docker:
 
-```
+```bash
 cd /etc/puppetlabs/code/environments/production/modules
 git clone https://github.com/ghomem/puppetlabs-docker-compat.git docker
 chown -R deployment:deployment docker
@@ -18,7 +18,7 @@ chown -R deployment:deployment docker
 
 and create a link pointing to it in the deployment home directory:
 
-```
+```bash
 sudo ln -s /etc/puppetlabs/code/environments/production/modules/docker /home/deployment/docker
 git config --global --add safe.directory /etc/puppetlabs/code/environments/production/modules/docker
 # upgrade the version of puppetlabs-powershell
@@ -26,7 +26,7 @@ puppet module upgrade puppetlabs-powershell --version 4.0.0
 ```
 After this is done, we need to switch the branch of the repository to the one with our fix:
 
-```
+```bash
 su - deployment
 cd docker
 git checkout puppetlabs_docker_issue_627_compat
@@ -39,7 +39,7 @@ With that done, you can check that the module is indeed installed with the corre
 
 `sudo puppet module list | grep docker`
 
-## Node declaration example for hello world docker ##
+## Node declaration example for hello world docker
 
 The node declaration of a simple docker-based hello world could be written as:
 
@@ -84,7 +84,7 @@ node 'hello-world-node' {
 }
 ```
 
-## Node declaration for registry imported images ##
+## Node declaration for registry imported images
 
 If you wish to import images from one or more private or public registries, your node declaration would be written as:
 
@@ -118,7 +118,7 @@ node 'ubuntu-node' {
   # a container pulled from a private registry
   puppet_infrastructure::docker_container { 'app-name':
     image      => "${priv_registry}/${username}/app-name/",
-    digest     => 'sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+    digest     => 'sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx',
     app_port   => '3000',
     username   => $username,
     token      => $token,

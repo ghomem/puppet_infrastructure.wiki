@@ -6,7 +6,7 @@ An open VPN server can be easily deployed the puppet_infrastructure in an easy a
 
 First, we need to create the SSL related files
 
-```
+```bash
 MYDIR=openvpn-ssl
 CADIR=$MYDIR/demoCA
 mkdir $MYDIR
@@ -31,15 +31,15 @@ and store them at:
 
 We need to ensure that the puppet user can read those files by running:
 
-```
+```bash
 sudo chown puppet:puppet /etc/puppetlabs/puppet/extra_files/openvpn/keys/*
 ```
 
 ## Creating the node declaration
 
-The typical node declaration for an instance the receives the IP via DHCP would look like this
+The typical node declaration for an instance that receives the IP via DHCP would look like this
 
-```
+```puppet
 node 'vpn' {
 
   $client_dns_server = '8.8.8.8'

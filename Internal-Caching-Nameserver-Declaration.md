@@ -16,7 +16,7 @@ If the purpose of the server is to provide a **VPN connection** to users from an
 
 (...)
 
-lan_iface = 'br0'
+$lan_iface = 'br0'
 
 include puppet_infrastructure::caching_nameserver
 class { 'puppet_infrastructure::firewall_addon_caching_nameserver':

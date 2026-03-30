@@ -86,6 +86,7 @@ class { 'puppet_infrastructure::nginx_static':
   static_sslprefix => 'files.example.com',
   manage_ssl       => true,
 }
+```
 
 ### HTTPS with HTTP→HTTPS redirect
 

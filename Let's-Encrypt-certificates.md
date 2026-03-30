@@ -6,7 +6,7 @@ This article documents an example where Let's Encrypt certificates are automatic
 
 In case you didn't install the `puppet-letsencrypt` module in the Puppet master installation, you can just install it with:
 
-```
+```bash
 sudo /opt/puppetlabs/bin/puppet module install puppet-letsencrypt --version 9.2.0
 ```
 
@@ -86,7 +86,7 @@ class ssl_certificates ( String $provider )
 
 After a certificate is created the certificate files must be copied over to the Puppet `extra_files` directory in order to be available to the nodes. In order to perform this copy we need to execute the following script:
 
-```
+```bash
 sudo /opt/puppet-infrastructure/bin/deploy_maintained_certificates.sh
 ```
 
@@ -132,14 +132,14 @@ A prompt will appear listing all of the Letsencrypt certificates currently prese
 
 After deleting the certificates with `sudo certbot delete` we must manually remove the directory where the certificates reside so that we get no facter errors when running the Puppet agent. We can execute the following script to do so:
 
-```
+```bash
 CERT_PATH=domain.solidangle.eu
 sudo rm -r /etc/letsencrypt/live/$CERT_PATH
 ```
 # Use with Nginx related classes
 
-For Let's Encrypt cerificates to be used with the `nginx_frontend` and `nginx_static` classes, the `letsencrypt_certificate` boolean needs to be made `true` in the class declaration. The same applies do the `hasman_web` class which includes the `nginx_frontend` class:
+For Let's Encrypt certificates to be used with the `nginx_frontend` and `nginx_static` classes, the `letsencrypt_certificate` boolean needs to be made `true` in the class declaration. The same applies to the `hashman_web` class which includes the `nginx_frontend` class:
 
-```
+```puppet
 class { 'puppet_infrastructure::hashman_web' : letsencrypt_certificate => true }
 ```

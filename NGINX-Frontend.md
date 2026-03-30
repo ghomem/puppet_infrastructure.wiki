@@ -1,10 +1,10 @@
-# **NGINX Frontend** #
+# NGINX Frontend
 
 In order to configure NGINX as a reverse proxy for web applications we offer both a class called nginx_frontend and a defined type called nginx_frontend_domain.
 
 Frontend configurations can be used in conjunction with the static server configurations. If you intend to do that, you can use the `nginx_frontend` class combined with the `nginx_frontend_domain` and `nginx_static_domain` defined types, but not with the `nginx_static` class because both classes are responsible for the deletion of the default configuration file that is created by the nginx package, which can only happen once.
 
-## Frontend for a Single App ##
+## Frontend for a Single App
 This is the simplest use case:
 
 ```puppet
@@ -29,7 +29,7 @@ In addition, the ssl certificates and private key are installed, because the cla
 You can find a complete node declaration example for a single application here: https://bitbucket.org/asolidodev/puppet_infrastructure/src/stable/node-examples/nginx-frontend/nginx-frontend01.pp
 
 
-## Frontend to Main Website with Secondary Domains ##
+## Frontend to Main Website with Secondary Domains
 This is the simplest use case for a main website with 2 subdomains:
 
 ```puppet
@@ -73,7 +73,7 @@ Unlike `mail.example.com`, `chat.example.com` manages its own certificates and k
 
 You can find a complete node declaration example for multiple applications, using very similar code than the one we have above here: https://bitbucket.org/asolidodev/puppet_infrastructure/src/stable/node-examples/nginx-frontend/nginx-frontend02.pp
 
-## Multiple Frontends to Multiple Domains on the same Virtual Machine ##
+## Multiple Frontends to Multiple Domains on the same Virtual Machine
 This is a complete example, including the node declaration, like you would do on your machine:
 
 ```puppet

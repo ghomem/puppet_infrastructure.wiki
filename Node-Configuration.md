@@ -9,7 +9,7 @@ In order to connect a new node, login into the puppet master, switch to the `dep
 sudo su - deployment
 ```
 
-and define a basic configuration for the new node at `/home/deployment/nodes/PROJNAME/NODENAME.pp"`:
+and define a basic configuration for the new node at `/home/deployment/nodes/PROJNAME/NODENAME.pp`:
 
 ```puppet
 node 'NODENAME' {
@@ -20,7 +20,7 @@ node 'NODENAME' {
 
 Please login as root in the node machine
 
-```
+```bash
 ssh root@NODENAME.example.com
 ```
 
@@ -43,7 +43,7 @@ after which the configuration will automatically run until the end.
 
 As a safety measure, you should then reboot the node machine and apply the configuration again, from the node machine, to ensure everything is working as expected:
 
-```
+```bash
 ssh YOURUSER@NODENAME.example.com
 sudo puppet agent -t
 ```
@@ -86,12 +86,12 @@ User management is done with the **/opt/puppet_infrastructure/bin/pp_auth.sh** c
 
 Run the following command in the puppet master:
 
-```
+```bash
 puppet cert clean <node_name>
 ```
 
 ## Clean up node state
 
-```
+```bash
 rm -rf /var/lib/puppet
 ```

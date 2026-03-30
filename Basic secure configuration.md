@@ -1,4 +1,4 @@
-# Basic secure configuration #
+# Basic secure configuration
 
 For a default configuration with SSH enabled in the internet with access by the default passwd_common users the following node declaration must be written in the manifest:
 
@@ -16,7 +16,7 @@ node 'basic-secure01' {
 
 
 You can easily modify the configuration by passing other parameters to the node_base class.
-Pass the boolean value of ***ssh_strict*** as true to limit access to the IPs given by the ***ssh_acl*** list.
+Pass the boolean value of `ssh_strict` as true to limit access to the IPs given by the `ssh_acl` list.
 
 
 ```puppet
@@ -34,7 +34,7 @@ node 'basic-secure02' {
 
 
 
-By including the ***firewall_addon_web*** you can enable http access through the Internet.
+By including the `firewall_addon_web` you can enable http access through the Internet.
 
 
 ```puppet
@@ -83,8 +83,8 @@ node 'basic-secure04' {
 
 
 
-By default, port 22 is used for ssh connections but you can specify another port by passing the value of ***ssh_port*** as parameter.
-You can also set the value of ***password_authentication*** to true to enable authentication by password instead of/alongside publickey_authentication.
+By default, port 22 is used for ssh connections but you can specify another port by passing the value of `ssh_port` as parameter.
+You can also set the value of `password_authentication` to true to enable authentication by password instead of/alongside publickey_authentication.
 
 
 ```puppet

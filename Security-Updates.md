@@ -1,14 +1,14 @@
-# Security updates: surface vs relevant #
+# Security updates: surface vs relevant
 
 We have support in puppet_infrastructure to help with two kinds of security updates:
 
 * **surface security updates** -> we upgrade a list of selected packages that are specially exposed if there's a security vulnerability, for example openssh-server
 * **relevant security updates** -> we upgrade packages with security issues above certain priority (low, medium, high...)
 
-# Surface security updates #
+# Surface security updates
 
 You can execute the surface security updates by executing as root `/opt/puppet-infrastructure/bin/apt-update-surface.sh`, example output:
-```
+```bash
 user@node01:~$ sudo /opt/puppet-infrastructure/bin/apt-update-surface.sh
 package openssh-server 1:8.9p1-3ubuntu0.1 has no update available (or was already updated)
 package openssh-client 1:8.9p1-3ubuntu0.1 has no update available (or was already updated)
@@ -33,27 +33,26 @@ package dovecot-core not installed
 
 ```
 
-# Relevant security updates #
+# Relevant security updates
 
 The script that implements this feature searches updates on every package of a system and determines what updates are related to CVEs with High priority.
 
 This feature is packaged inside **filesystem_apt** class and is added by default inside **node_base**.
 
-Although the check is automatically executed via cron you can launch it manually (**this takes a bit of time**) with: 
+Although the check is automatically executed via cron you can launch it manually (**this takes a bit of time**) with:
 
-```
+```bash
 sudo /opt/puppet-infrastructure/bin/apt-check-updates.sh High
 ```
 
 To see the packages that need to be updated:
 
-```
+```bash
 cat /var/lib/apt-check-updates/list
-
 ```
 
-To update the packages, ssh into each machine and execute: 
+To update the packages, ssh into each machine and execute:
 
-```
+```bash
 sudo /opt/puppet-infrastructure/bin/apt-update-relevant.sh
 ```

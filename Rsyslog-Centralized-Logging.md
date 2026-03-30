@@ -1,6 +1,6 @@
-Rsyslog Classes
+# Rsyslog Classes
 
-Two classes ship our minimal TLS‑forwarding setup:
+Two classes ship our minimal TLS-forwarding setup:
 
 * **`puppet_infrastructure::rsyslog_server`** – runs the central listener.
 * **`puppet_infrastructure::rsyslog_client`** – forwards every local log to that listener.
@@ -11,7 +11,7 @@ The defaults work out of the box; every setting below is optional.
 
 ## Server node declaration
 
-For a simple node declaration that uses all the defaults, simple include the class as such:
+For a simple node declaration that uses all the defaults, simply include the class as such:
 
 ```puppet
 # logs land under /var/log/hosts/…
@@ -81,7 +81,7 @@ node 'ubuntu24-test' {
     target      => 'logserver.example.com',
     port        => 6514,
     check_names => true,                # CN must match host name
-    failover    => 'loghub‑backup.example.net',
+    failover    => 'loghub-backup.example.net',
   }
 
 }
@@ -89,8 +89,8 @@ node 'ubuntu24-test' {
 ```
 
 The client copies its own cert/key/CA to `/etc/rsyslog.d/tls`, creates a
-forwarding config and restarts rsyslog.  All facilities, all priorities are
-sent over encrypted TCP; if the primary hub is unreachable the fail‑over
+forwarding config and restarts rsyslog. All facilities, all priorities are
+sent over encrypted TCP; if the primary hub is unreachable the fail-over
 block becomes active automatically.
 
 ---

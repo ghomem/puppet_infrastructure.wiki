@@ -1,4 +1,4 @@
-#  NGINX Static Server  #
+# NGINX Static Server
 
 In order to configure NGINX to serve static files/pages we offer both a class called `nginx_static` and a defined type called `nginx_static_domain`.  
 
@@ -25,7 +25,7 @@ If the machine to be configured is a RHEL, they don't have the /var/www/ or /var
 
 ```
 
-## Single HTTP Server ##
+## Single HTTP Server
 This is the simplest use case:
 
 ```puppet
@@ -46,9 +46,9 @@ puppet_infrastructure::nginx_static_domain { 'files.example.com':
 }
 ```
 
-If you want the website to be accessible by IP you can add 
+If you want the website to be accessible by IP you can add
 
-```
+```puppet
 server_default_create => true,
 redirect_default      => true,
 ```
@@ -64,7 +64,7 @@ You have a couple of node declaration examples for a single static HTTP server i
 * Using the class: [example 1](https://github.com/ghomem/puppet_infrastructure/blob/main/node-examples/nginx-static/nginx-static01.pp)
 * Using the defined type: [example 2](https://github.com/ghomem/puppet_infrastructure/blob/main/node-examples/nginx-static/nginx-static02.pp)
 
-## Single HTTPS Server without HTTP Redirection ##
+## Single HTTPS Server without HTTP Redirection
 
 This is the simplest use case, note that since ssl is true, you have to provide a value to static_sslprefix in the class/defined type, usually the same as the domain (see [[SSL for NGINX]] and [[Let's Encrypt certificates]] for details):
 
@@ -94,12 +94,12 @@ puppet_infrastructure::nginx_static_domain { 'files.example.com':
 This does not create the default server - see the remarks of the first section of this document.
 Note that for either server to manage its ssl, it needs ssl to be true and static_sslprefix to have a value (see file naming in `SSL — Quick Start`).
 
-You have a couple of node declaration examples for a single static HTTPS server wihtout redirection in the `node-examples` directory of the `puppet_infrastructure` module:
+You have a couple of node declaration examples for a single static HTTPS server without redirection in the `node-examples` directory of the `puppet_infrastructure` module:
 
 * Using the class: [Example 3](https://github.com/ghomem/puppet_infrastructure/blob/main/node-examples/nginx-static/nginx-static03.pp)
 * Using the defined type: [example 4](https://github.com/ghomem/puppet_infrastructure/blob/main/node-examples/nginx-static/nginx-static04.pp)
 
-## Single HTTPS Server with HTTP Redirection ##
+## Single HTTPS Server with HTTP Redirection
 This is the simplest use case, like above, since ssl is true, you have to provide a value to static_sslprefix in the class/defined type. Also note that redirect_to_https can only be true when ssl is true:
 
 ```puppet
@@ -136,7 +136,7 @@ You have a couple of node declaration examples for a single static HTTPS server 
 * Using the class: [example 5](https://github.com/ghomem/puppet_infrastructure/blob/main/node-examples/nginx-static/nginx-static05.pp)
 * Using the defined type: [example 6](https://github.com/ghomem/puppet_infrastructure/blob/main/node-examples/nginx-static/nginx-static06.pp)
 
-## Multiple HTTP and HTTPS Domains on the same Virtual Machine ##
+## Multiple HTTP and HTTPS Domains on the same Virtual Machine
 
 This is a complete example, including the node declaration, like you would do on your machine:
 

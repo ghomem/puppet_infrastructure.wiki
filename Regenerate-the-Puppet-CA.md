@@ -1,6 +1,6 @@
 **Note**
 
-The content if this page is copied from [here](https://github.com/puppetlabs-toy-chest/puppetlabs-certregen) with edits and removals of some parts not applicable to our infrastructure. This copy was performed just to the information is not lost and simplify the use.
+The content of this page is copied from [here](https://github.com/puppetlabs-toy-chest/puppetlabs-certregen) with edits and removals of some parts not applicable to our infrastructure. This copy was performed just to the information is not lost and simplify the use.
 
 # Overview
 
@@ -34,7 +34,7 @@ The certregen module can help you with all of these tasks.
 
 To install the module run:
 
-```
+```bash
 sudo puppet module install puppetlabs-certregen
 ```
 
@@ -149,7 +149,7 @@ When you regenerate the CA certificate, the CRL will be refreshed at the same ti
 4) Apply changes and force the regeneration of the puppet master node certificate
 
 When running the following commands have in mind that the puppet master is a node itself. The commands involve both roles and assume that the puppet master hostname is "puppet":
-```
+```bash
 NODE_HOSTNAME="puppet" # EDIT if needed
 sudo puppet cert clean ${NODE_HOSTNAME} # master role
 sudo systemctl restart puppetserver.service # master role
@@ -166,7 +166,7 @@ At this point:
 5) Manually copy the updated CA and CRL to all the nodes:
 
 In the puppet master copy the ca and crl files to your home:
-``` 
+```bash
 PUPPET_MASTER="puppet.domain.tld" # EDIT
 ssh ${PUPPET_MASTER}
 
@@ -175,19 +175,19 @@ sudo cp /etc/puppetlabs/puppet/ssl/ca/ca_crl.pem ~
 ```
 
 Download them in your computer:
-```
+```bash
 scp ${PUPPET_MASTER}:ca_crt.pem ~
 scp ${PUPPET_MASTER}:ca_crl.pem ~
 ```
 and copy them to the nodes in question:
-```
+```bash
 PUPPET_NODE="mynode.domain.tld" # EDIT
 scp ca_crt.pem ${PUPPET_NODE}:
 scp ca_crl.pem ${PUPPET_NODE}:
 ```
 
 In each node, move them to its final destination:
-```
+```bash
 ssh ${PUPPET_NODE}
 sudo mv ca_crt.pem /var/lib/puppet/ssl/certs/ca.pem
 sudo mv ca_crl.pem /var/lib/puppet/ssl/crl.pem
@@ -207,28 +207,28 @@ At this point, the new CA and CRL is fully distributed and you're good for anoth
 
 We can check the general status of certificates that are expired or about to expire with:
 
-```
+```bash
 sudo puppet certregen healthcheck
 ```
 
 To refresh this certificate we have to clean it in the puppet master with:
-```
+```bash
 NODE_NAME='mynode' # EDIT
 sudo puppet cert clean $NODE_NAME
 ```
 
 Then ssh into the node affected and do:
-```
+```bash
 HOSTNAME=`hostname -s`
 sudo find /var/lib/puppet/ssl -name ${HOSTNAME}.pem -delete
 sudo puppet agent -t
 ```
 
 After that, the node should have generated another certificate which you should sign in the puppet master:
-```
+```bash
 sudo puppet cert sign ${NODE_NAME}
 ```
 
 If the node in question happens to be the puppet master itself, you should restart the puppet service with
-```
+```bash
 sudo systemctl restart puppetserver.service
