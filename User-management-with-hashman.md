@@ -49,7 +49,7 @@ This operation can be reversed with
 ```bash
 sudo /opt/puppet-infrastructure/bin/pp_auth.sh unexpire USER
 ```
-After using creation and unlocking the user is in expired state. It gets automatically unexpired upon the password change, performer by the user, from the temporary password to a final one.
+After creation and unlocking, the user starts in an expired state. It gets automatically unexpired when the user changes from the temporary password to a final one.
 
 
 ## Triggering password changes

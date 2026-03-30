@@ -2,8 +2,8 @@
 
 We have support in puppet_infrastructure to help with two kinds of security updates:
 
-* **surface security updates** -> we upgrade a list of selected packages that are specially exposed if there's a security vulnerability, for example openssh-server
-* **relevant security updates** -> we upgrade packages with security issues above certain priority (low, medium, high...)
+* **surface security updates** — upgrades a fixed list of packages that are particularly exposed to security vulnerabilities, such as openssh-server
+* **relevant security updates** — upgrades packages with security issues above a configurable priority threshold (low, medium, high...)
 
 # Surface security updates
 
@@ -39,7 +39,7 @@ The script that implements this feature searches updates on every package of a s
 
 This feature is packaged inside **filesystem_apt** class and is added by default inside **node_base**.
 
-Although the check is automatically executed via cron you can launch it manually (**this takes a bit of time**) with:
+Although the check runs automatically via cron, you can trigger it manually (this may take several minutes):
 
 ```bash
 sudo /opt/puppet-infrastructure/bin/apt-check-updates.sh High

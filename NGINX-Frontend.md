@@ -69,7 +69,7 @@ This frontend serves 3 apps, all on localhost, on ports `8000`, `8001` and `8002
 
 In addition, the ssl certificates and private key are installed. It's expected that the `example.com` certificate is multi-domain and includes `www.example.com` and `mail.example.com`.  
 Unlike `mail.example.com`, `chat.example.com` manages its own certificates and keys and they are expected to be found at `/etc/puppetlabs/puppet/extra_files/ssl/` and named `chat.example.com.XXX` where `XXX` can be `key`, `crt` and `intermediate.crt`.  
-`$manage_ssl`is false by default in the defined type, and true by default in the class.
+`$manage_ssl` defaults to false in the defined type and true in the class.
 
 You can find a complete node declaration example for multiple applications, using very similar code than the one we have above here: https://bitbucket.org/asolidodev/puppet_infrastructure/src/stable/node-examples/nginx-frontend/nginx-frontend02.pp
 

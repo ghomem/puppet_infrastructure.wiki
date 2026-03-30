@@ -36,7 +36,7 @@ If `ssl` is `true` and `static_sslprefix` is empty, the catalog fails on purpose
 - **`manage_ssl => false`**  
   You pre-place the files on the node at the expected paths (below). The module only references them.
 
-> This module does not obtain certificates. If you use Let’s Encrypt, the module only expects the Let’s Encrypt file **format**; acquisition/renewal is external.
+> This module does not request or renew certificates automatically. If you use Let’s Encrypt, the module only expects the Let’s Encrypt file **format**; acquisition/renewal is external.
 
 
 ## If You Set `letsencrypt_certificate => true`

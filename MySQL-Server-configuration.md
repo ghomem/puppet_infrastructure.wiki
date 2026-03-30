@@ -44,12 +44,11 @@ node 'mysql-server01' {
 }
 ```
 
-After that you will have a MySQL server only accesible in the localhost, from now on if you need it, you could use:
+After that, your MySQL server will be accessible only from localhost. To generate `ed25519` hashes for passwords, use:
 ```
 mysql -u root -p -e 'CREATE FUNCTION ed25519_password RETURNS STRING SONAME "auth_ed25519.so";' # And insert the password you set for the root user when prompted
 mysql -u root -p -e 'SELECT ed25519_password("reallyGoodPassword");'
 ```
-to generate the `ed25519` hashes for passwords.
 
 ## Usage
 
@@ -71,7 +70,7 @@ node 'mysql-server02' {
 
   $root_pw = lookup('db::mysql::root_pw')
 
-  # the users created here are MySQL server users not pre-assigned to any db
+  # the users created here are MySQL server users not assigned to any database
   # they are for the team to administer the server
   # the ed25519 hashes can be generated with this command
   # mysql -u root -p -e 'SELECT ed25519_password("reallyGoodPassword");'
@@ -119,14 +118,14 @@ node 'data' {
       'sql_mode'                => 'ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION',
   }
 
-  # the users created here are MySQL server users not pre-assigned to any db
+  # the users created here are MySQL server users not assigned to any database
   # they are for the team to administer the server
   # the ed25519 hashes can be generated with this command
   # mysql -u root -p -e 'SELECT ed25519_password("reallyGoodPassword");'
   $my_ro_hash = 'this is the mariadb ed25519 hash of a read only operations user'
   $my_rw_hash = 'this is the mariadb ed25519 hash of a read write operations user'
 
-  # the users created here are MySQL server users not pre-assigned to any db
+  # the users created here are MySQL server users not assigned to any database
   # they are for the team to administer the server
   class { 'puppet_infrastructure::mysql_server':
     root_pw               => $root_pw,
@@ -224,7 +223,7 @@ mysql -u remoteuser -h mysqlserver-host -p --ssl-ca=/opt/puppet-infrastructure/e
 
 when prompted insert the correct password for the chosen user and you should be connected to the database remotely.
 
-*Note*: Please keep in mind that You will need to configure the master with a node declaration that has a firewall rule for the client host and that has the ed25519 users or a remote database declared with a remote user. Please refer to the examples above.
+*Note*: You will need to configure the master with a node declaration that includes a firewall rule for the client host and the ed25519 users or a remote database with a remote user. Refer to the examples above.
 
 ### Useful references
 

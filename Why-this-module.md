@@ -1,6 +1,6 @@
 The puppet_infrastructure module is a front end for many typical Linux infrastructure use cases. It allows you to build a reliable, low-cost, provider independent infrastructure based on Linux VMs or even physical servers.
 
-We started working on this module because we needed, on one hand, to deal with different configurations that have in common being Linux and needing to be secure and, on the other hand, to deal with multiple instances of each system type.
+We developed this module to manage diverse Linux configurations that require security hardening and to handle multiple instances of each system type.
 
 The module solves problems like providing a baseline secure configuration, centralizing management of users, automating backups, commoditizing local SMTP with Postfix, commoditizing NGINX reverse proxy and static server configurations, managing firewalls and whitelists without causing disasters, among other things.
 

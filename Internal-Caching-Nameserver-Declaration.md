@@ -10,7 +10,7 @@ include puppet_infrastructure::caching_nameserver
 
 ```
 
-If the purpose of the server is to provide a **VPN connection** to users from an outside network, you will need to allow these requests from the outside:
+To also allow DNS requests from other machines on the same network, pass the `lan_iface` parameter to open the nameserver to that interface's network:
 
 ```puppet
 

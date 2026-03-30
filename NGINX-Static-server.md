@@ -34,7 +34,7 @@ class { 'puppet_infrastructure::nginx_static':
   www_root => '/var/www/html',
 }
 ```
-This creates an HTTP server and a default server that returns 404 when the website is accessed by the IP.  
+This creates an HTTP server and a default server that returns 404 when accessed by IP address.  
 
 Alternatively, you can use the defined type to achieve the same result:
 
@@ -77,7 +77,7 @@ class { 'puppet_infrastructure::nginx_static':
   manage_ssl       => true,
 }
 ```
-This creates an HTTPS server and a default server. The default server will answer HTTP and HTTPS requests to the server’s IP and it will (by default) reply 404 (Not Found). NOTE: If you wish to have the website accesible by IP, you could add `redirect_default => true` but please be aware that this option will activate the HTTP -> HTTPS redirection.
+This creates an HTTPS server and a default server. The default server will answer HTTP and HTTPS requests to the server’s IP and it will (by default) reply 404 (Not Found). Note: Setting `redirect_default => true` enables IP-based access but activates HTTP→HTTPS redirection.
 
 Alternatively you can use the defined type:
 

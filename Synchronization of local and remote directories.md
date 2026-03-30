@@ -15,7 +15,7 @@ These defined types are usually instantiated at a backups server that will fetch
 
 ## puppet_infrastructure::sync
 
-This defined type is used for syncing between a remote and local directory. The details of the directories, users, and time of syncing can be specified. Files deleted on remote directories are deleted during the synchronization - making sure that access to deleted data is possible is the job of the backup and backup_rsnapshot defined types.
+This defined type is used for syncing between a remote and local directory. The details of the directories, users, and time of syncing can be specified. Remote deletions are mirrored locally. Retaining access to deleted data is the responsibility of the backup and backup_rsnapshot defined types.
 
 **Note**: The ssh connection to the remote host is automatically accepted even if the remote fingerprint changes. Make sure you are connecting to the right host and receiving the right data.
 
@@ -235,7 +235,7 @@ This key should be appended to the ~/.ssh/authorized_keys file of the user from 
 This ensures that the backup machine can securely connect to the target machine without requiring a password.
 
 2. Adjust the firewall settings
-Ensure that your firewall settings on both the backup and target machines allow traffic on the required ports. For an SSH connection, the default port is 22, but it could be different if you have customized it. Update your firewall rules to allow inbound connections on this port.
+Ensure that both machines allow SSH traffic (default port 22, or whichever port you have configured).
 
 3. Test the connection
 Finally, verify the setup by attempting to SSH from the backup machine to the target machine without supplying a password. If everything is set up correctly, this should be successful.

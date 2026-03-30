@@ -49,8 +49,8 @@ sudo puppet agent -t
 ```
 
 ## Node definition on puppet master
-It's necessary to import puppet_infrastructure repository on puppet master to **/etc/puppetlabs/code/environments/production/modules** folder.
-After that, it's crucial to properly position the node declaration for the machine within the /etc/puppetlabs/code/environments/production/manifests/nodes directory. It's strongly recommended to maintain a puppet file for each registered node that encapsulates its respective definition, even if no specific information is included, meaning the file could be left with an empty node declaration.
+Import the puppet_infrastructure repository into **/etc/puppetlabs/code/environments/production/modules**.
+Then place the node declaration in the /etc/puppetlabs/code/environments/production/manifests/nodes directory. Maintain one puppet file per registered node, even if it contains only an empty node declaration.
 
 ### Config example.
 

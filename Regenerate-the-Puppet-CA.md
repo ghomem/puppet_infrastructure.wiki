@@ -159,7 +159,7 @@ sudo puppet agent -t # node role
 At this point:
 
 * The CA certificate _on your CA server_ has been replaced with a new one. The new CA uses the same keypair, subject, issuer, and subject key identifier as the old one; in practical terms, this means it is a seamless replacement for the old CA.
-* The CRL on your CA server_ has been updated with a new expiration date, but is otherwise unchanged.
+* The CRL on your CA server has been updated with a new expiration date, but is otherwise unchanged.
 * The connection of your puppet master to itself as a node has been reset and is functional
 * Your Puppet nodes still have the old CA, and Puppet is still non-functional.
 

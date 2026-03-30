@@ -34,7 +34,7 @@ node 'puppet' {
     dns_api_token       => $dns_api_token,
     domains             => ['solidangle.eu'],
     renew_cron_monthday => [5,10,15,20,25],
-    provider            => "your_provider", # We currently only "digitalocean", "hetzner" and "hetzner-cloud"
+    provider            => "your_provider", # We currently support only "digitalocean", "hetzner" and "hetzner-cloud"
   }
 
   # this class will contain all the SSL certificate declarations
@@ -56,7 +56,7 @@ The SSL certificate wrapper class has the following mandatory parameters:
 
 The following parameters are optional:
 
-* `certificate_path` - sets a different certificate path from the domain if necessary, useful for wildcard certificates so we don't get a `*` in the file path.
+* `certificate_path` - sets a different certificate path from the domain if necessary, useful for wildcard certificates to avoid `*` in the file path.
 * `credentials_path` - sets a different path for the file that contains the API token. The default is at /opt/puppet-infrastructure/etc/dns-creds.ini
 
 Following is an example `ssl_certificates` declaration:

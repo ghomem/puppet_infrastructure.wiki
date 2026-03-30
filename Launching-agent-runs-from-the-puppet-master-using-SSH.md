@@ -29,7 +29,7 @@ else
   echo Node $NODE_NAME not found
 fi
 ```
-This makes it very easy to synchronize the node with the master, simply by executing
+To synchronize the node with the master, run:
 
 ```bash
 ./run-puppet-agent.sh NODE
