@@ -87,3 +87,10 @@
 | user_sudoer.pp | YES | NO | |
 | user_sysmon.pp | YES | NO | |
 | users_sudoers.pp | YES | NO | |
+
+## Stats
+
+| | 22.04 | 24.04 | Overall |
+|-|-------|-------|---------|
+| Tested | 57 / 87 | 26 / 87 | 60 / 87 |
+| Coverage | 65% | 29% | 68% |
