@@ -6,7 +6,7 @@
 | caching_nameserver.pp | YES | NO | Indirectly via network_vpn |
 | dns_client.pp | YES | YES | Indirectly via node_base |
 | docker_container.pp | YES | YES | |
-| extra_packages_el.pp | YES | NO | |
+| extra_packages_el.pp | NO | NO | |
 | filesystem_apt.pp | YES | YES | Indirectly via node_base |
 | filesystem_base.pp | YES | YES | Indirectly via node_base |
 | filesystem_base_desktop.pp | NO | NO | |
@@ -92,5 +92,5 @@
 
 | | 22.04 | 24.04 | Overall |
 |-|-------|-------|---------|
-| Tested | 57 / 87 | 26 / 87 | 60 / 87 |
-| Coverage | 65% | 29% | 68% |
+| Tested | 56 / 87 | 26 / 87 | 59 / 87 |
+| Coverage | 64% | 29% | 67% |
