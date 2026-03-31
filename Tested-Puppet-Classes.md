@@ -1,8 +1,8 @@
 | File | Tested for 22.04 | Tested for 24.04 | Comment |
 | -----|------------------|------------------|---------|
 | backup.pp | NO | NO | |
-| backup_rsnapshot.pp | NO | NO | |
-| backup_rsnapshot_pre.pp | NO | NO | |
+| backup_rsnapshot.pp | NO | YES | |
+| backup_rsnapshot_pre.pp | NO | YES | |
 | caching_nameserver.pp | NO | NO | |
 | dns_client.pp | YES | NO | |
 | docker_container.pp | YES | YES | |
@@ -17,7 +17,7 @@
 | firewall_addon_caching_nameserver.pp | NO | NO | |
 | firewall_addon_hosting.pp | NO | NO | |
 | firewall_addon_openvpn_server.pp | NO | NO | |
-| firewall_addon_web.pp | NO | NO | |
+| firewall_addon_web.pp | YES | NO | |
 | firewall_addon_xrdp.pp | NO | NO | |
 | firewall_ipv6_drop.pp | NO | NO | |
 | firewall_ipv6_drop_policy.pp | NO | NO | |
@@ -33,7 +33,7 @@
 | linux_policies_user.pp | YES | NO | |
 | mount_shares_desktop.pp | NO | NO | |
 | mysql_server.pp | YES | YES | |
-| network_dhcp.pp | NO | NO | |
+| network_dhcp.pp | YES | NO | |
 | network_static.pp | NO | NO | |
 | network_vpn.pp | YES | NO | |
 | nginx_base.pp | YES | YES | |
@@ -68,7 +68,7 @@
 | ssl_nginx.pp | YES | NO | |
 | ssl_nginx_domain.pp | YES | NO | |
 | ssl_postfix.pp | YES | NO | |
-| sync.pp | NO | NO | |
+| sync.pp | NO | YES | |
 | sysmon_backup.pp | YES | NO | |
 | sysmon_base.pp | YES | NO | |
 | sysmon_fs_health.pp | NO | NO | |
@@ -76,7 +76,7 @@
 | sysmon_integrity_node.pp | NO | NO | |
 | sysmon_mysqldump_health.pp | NO | NO | |
 | sysmon_puppet_cert_status.pp | YES | NO | |
-| user.pp | YES | NO | |
+| user.pp | YES | YES | |
 | user_base.pp | YES | NO | |
 | user_desktop.pp | NO | NO | |
 | user_desktop_sudoer.pp | NO | NO | |
