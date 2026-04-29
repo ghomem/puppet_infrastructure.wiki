@@ -66,23 +66,23 @@ If `log_root` points to a mounted path outside the standard logging locations, f
 Example:
 
 ```puppet
-$volume_dir = '/mnt/HC_Volume_105433232'
-$logs_dir   = "${volume_dir}/logs"
+node 'node_name' {
+  $volume_dir = '/mnt/HC_Volume_105433232'
+  $logs_dir   = "${volume_dir}/logs"
 
-file { '/etc/apparmor.d/local/usr.sbin.rsyslogd':
-  ensure  => file,
-  owner   => 'root',
-  group   => 'root',
-  mode    => '0644',
-  content => "${logs_dir}/ rw,\n${logs_dir}/** rwk,\n",
-  notify  => Exec['reload_rsyslog_apparmor'],
-}
+  include puppet_infrastructure::node_base
+  include passwd_common
 
-exec { 'reload_rsyslog_apparmor':
-  command     => '/sbin/apparmor_parser -r /etc/apparmor.d/usr.sbin.rsyslogd',
-  refreshonly => true,
-  path        => ['/sbin', '/usr/sbin', '/bin', '/usr/bin'],
-  notify      => Service['rsyslog'],
+  class { 'puppet_infrastructure::rsyslog_apparmor_exception':
+    logs_dir => $logs_dir,
+  }
+
+  class { 'puppet_infrastructure::rsyslog_server':
+    log_root       => $logs_dir,
+    port           => 6000,
+    active_days    => 7,
+    retention_days => 7,
+  }
 }
 ```
 
