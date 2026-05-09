@@ -27,6 +27,7 @@ Use of the module classes:
 * [[Docker container behind NGINX Frontend]]
 * [[Synchronization of local and remote directories]]
 * [[Rsyslog Centralized Logging]]
+* [[Desktop Configuration with Puppet]]
 
 Routine operations:
 
