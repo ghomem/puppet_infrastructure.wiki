@@ -27,7 +27,7 @@ The desktop configuration uses the following classes:
 * **`puppet_infrastructure::node_base_desktop`** – consolidated desktop baseline for Ubuntu/Kubuntu machines.
 * **`puppet_infrastructure::rsyslog_client`** – forwards local logs to the central rsyslog listener.
 * **`puppet_infrastructure::firewall_secure`** – manages the IPv4 firewall baseline.
-* **`puppet_infrastructure::firewall_ipv6_drop_policy`** – sets IPv6 `INPUT` and `FORWARD` policies to `DROP`.
+* **`puppet_infrastructure::firewall_ipv6_drop_policy_desktop`** – sets IPv6 `INPUT` and `FORWARD` policies to `DROP`.
 * **`puppet_infrastructure::packages_base`** – installs base packages and provides firewall persistence on Ubuntu/Debian through `iptables-persistent` / `netfilter-persistent`.
 * **`puppet_infrastructure::filesystem_base_desktop`** – creates the required `/opt/puppet-infrastructure` desktop filesystem layout.
 * **`puppet_infrastructure::filesystem_apt`** – installs the managed APT helper scripts.
@@ -46,8 +46,6 @@ It applies the common desktop baseline and keeps the node declaration smaller an
 
 ```puppet
 node 'ubuntu-desktop' {
-
-  include passwd_common
 
   class { 'puppet_infrastructure::node_base_desktop':
     # Central logging
@@ -166,7 +164,7 @@ node 'ubuntu-desktop' {
     ignore_patterns => [],
   }
 
-  include puppet_infrastructure::firewall_ipv6_drop_policy
+  include puppet_infrastructure::firewall_ipv6_drop_policy_desktop
 
   # Desktop rsyslog_client validation target.
   class { 'puppet_infrastructure::rsyslog_client':
@@ -211,7 +209,7 @@ node 'kubuntu-desktop' {
     ignore_patterns => [],
   }
 
-  include puppet_infrastructure::firewall_ipv6_drop_policy
+  include puppet_infrastructure::firewall_ipv6_drop_policy_desktop
 
   # Desktop rsyslog_client validation target.
   class { 'puppet_infrastructure::rsyslog_client':
