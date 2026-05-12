@@ -6,7 +6,7 @@ The desktop baseline currently covers:
 
 * central log forwarding with `rsyslog_client`;
 * local firewall enforcement with `firewall_secure`;
-* IPv6 input/forward drop policy;
+* desktop-safe IPv6 input/forward drop policy with IPv6 loopback allowed;
 * firewall persistence through `iptables-persistent` / `netfilter-persistent`;
 * GNOME screen lock policy for Ubuntu desktops;
 * KDE screen lock policy for Kubuntu desktops;
@@ -27,7 +27,7 @@ The desktop configuration uses the following classes:
 * **`puppet_infrastructure::node_base_desktop`** – consolidated desktop baseline for Ubuntu/Kubuntu machines.
 * **`puppet_infrastructure::rsyslog_client`** – forwards local logs to the central rsyslog listener.
 * **`puppet_infrastructure::firewall_secure`** – manages the IPv4 firewall baseline.
-* **`puppet_infrastructure::firewall_ipv6_drop_policy_desktop`** – sets IPv6 `INPUT` and `FORWARD` policies to `DROP`.
+* **`puppet_infrastructure::firewall_ipv6_drop_policy_desktop`** – sets IPv6 `INPUT` and `FORWARD` policies to `DROP`, while allowing IPv6 loopback on `lo`.
 * **`puppet_infrastructure::packages_base`** – installs base packages and provides firewall persistence on Ubuntu/Debian through `iptables-persistent` / `netfilter-persistent`.
 * **`puppet_infrastructure::filesystem_base_desktop`** – creates the required `/opt/puppet-infrastructure` desktop filesystem layout.
 * **`puppet_infrastructure::filesystem_apt`** – installs the managed APT helper scripts.
@@ -58,10 +58,12 @@ node 'ubuntu-desktop' {
     firewall_strict_purge    => true,
     firewall_ignore_patterns => [],
 
+    # Screen lock policy
+    screenlock_timeout_minutes => 5,
+    screenlock_grace_minutes   => 0,
+
     # GNOME lock screen policy
-    manage_gnome_screenlock              => true,
-    gnome_screenlock_idle_delay_seconds  => 300,
-    gnome_screenlock_lock_delay_seconds  => 0,
+    manage_gnome_screenlock => true,
 
     # KDE lock screen should stay unused on GNOME-only desktops
     screenlock_users => [],
@@ -76,15 +78,15 @@ node 'ubuntu-desktop' {
   }
 
 }
-```
+````
 
-The GNOME lock screen values are expressed in **seconds**.
+The screen lock values are expressed in **minutes**.
 
 In this example:
 
-* idle delay is `300` seconds;
-* lock delay is `0` seconds;
-* the session locks after 5 minutes of inactivity with no grace period.
+* timeout is `5` minutes;
+* lock grace is `0` minutes;
+* the GNOME session locks after 5 minutes of inactivity with no grace period.
 
 ---
 
@@ -92,8 +94,6 @@ In this example:
 
 ```puppet
 node 'kubuntu-desktop' {
-
-  include passwd_common
 
   class { 'puppet_infrastructure::node_base_desktop':
     # Central logging
@@ -126,7 +126,7 @@ node 'kubuntu-desktop' {
 }
 ```
 
-The KDE lock screen values are expressed in **minutes**.
+The screen lock values are expressed in **minutes**.
 
 In this example:
 
@@ -144,8 +144,6 @@ This style is useful for validation or partial rollout when the full desktop pro
 
 ```puppet
 node 'ubuntu-desktop' {
-
-  include passwd_common
 
   # Provides baseline packages and firewall persistence.
   class { 'puppet_infrastructure::packages_base':
@@ -175,8 +173,8 @@ node 'ubuntu-desktop' {
 
   # Ubuntu GNOME lock-screen validation target.
   class { 'puppet_infrastructure::gnome_lock_screen':
-    idle_delay_seconds => 300,
-    lock_delay_seconds => 0,
+    screenlock_timeout_minutes => 5,
+    screenlock_grace_minutes   => 0,
   }
 
 }
@@ -190,8 +188,6 @@ The `packages_base` class is important for Ubuntu/Debian firewall persistence. W
 
 ```puppet
 node 'kubuntu-desktop' {
-
-  include passwd_common
 
   # Provides baseline packages and firewall persistence.
   class { 'puppet_infrastructure::packages_base':
@@ -220,8 +216,8 @@ node 'kubuntu-desktop' {
 
   # Kubuntu KDE lock-screen validation target.
   puppet_infrastructure::user_kde_lock_screen { 'salatiel':
-    mytimeout   => 5,
-    mylockgrace => 0,
+    screenlock_timeout_minutes => 5,
+    screenlock_grace_minutes   => 0,
   }
 
 }
@@ -247,3 +243,5 @@ For new desktop onboarding:
 10. confirm SSH access still works.
 
 For partial validation or troubleshooting, use the class-by-class declarations instead of the full profile.
+
+```
