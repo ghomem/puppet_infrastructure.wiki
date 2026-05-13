@@ -60,7 +60,7 @@ node 'ubuntu-desktop' {
 
     # Screen lock policy
     screenlock_timeout_minutes => 5,
-    screenlock_grace_minutes   => 0,
+    screenlock_grace_seconds   => 0,
 
     # GNOME lock screen policy
     manage_gnome_screenlock => true,
@@ -85,7 +85,7 @@ The screen lock values are expressed in **minutes**.
 In this example:
 
 * timeout is `5` minutes;
-* lock grace is `0` minutes;
+* lock grace is `0` seconds;
 * the GNOME session locks after 5 minutes of inactivity with no grace period.
 
 ---
@@ -109,7 +109,7 @@ node 'kubuntu-desktop' {
     # KDE lock screen policy
     screenlock_users           => ['salatiel'],
     screenlock_timeout_minutes => 5,
-    screenlock_grace_minutes   => 0,
+    screenlock_grace_seconds   => 0,
 
     # GNOME lock screen should stay disabled on KDE-only desktops
     manage_gnome_screenlock => false,
@@ -131,7 +131,7 @@ The screen lock values are expressed in **minutes**.
 In this example:
 
 * timeout is `5` minutes;
-* lock grace is `0` minutes;
+* lock grace is `0` seconds;
 * the policy is applied for the user `salatiel`.
 
 KDE screen lock settings are per-user, so every managed desktop user must be listed in `screenlock_users`.
@@ -174,7 +174,7 @@ node 'ubuntu-desktop' {
   # Ubuntu GNOME lock-screen validation target.
   class { 'puppet_infrastructure::gnome_lock_screen':
     screenlock_timeout_minutes => 5,
-    screenlock_grace_minutes   => 0,
+    screenlock_grace_seconds   => 0,
   }
 
 }
@@ -217,7 +217,7 @@ node 'kubuntu-desktop' {
   # Kubuntu KDE lock-screen validation target.
   puppet_infrastructure::user_kde_lock_screen { 'salatiel':
     screenlock_timeout_minutes => 5,
-    screenlock_grace_minutes   => 0,
+    screenlock_grace_seconds   => 0,
   }
 
 }
